@@ -1,0 +1,9 @@
+## Database Recommendation
+
+For a healthcare startup building a patient management system, I would recommend using MySQL as the primary database. Healthcare systems require strict data integrity, reliability, and consistency because patient records contain critical medical information such as diagnoses, prescriptions, and treatment history. MySQL follows the ACID properties (Atomicity, Consistency, Isolation, Durability), which ensure that transactions are processed reliably and that data remains consistent even if system failures occur. This is essential in healthcare environments where incorrect or incomplete data could lead to serious medical errors.
+
+MongoDB, on the other hand, follows the BASE model (Basically Available, Soft state, Eventually consistent), which prioritizes availability and scalability over strict consistency. While MongoDB is flexible and useful for handling large volumes of unstructured data, it may not provide the same level of strict transactional guarantees required for sensitive healthcare records.
+
+Considering the CAP theorem, healthcare systems generally prioritize consistency and availability over partition tolerance. Relational databases such as MySQL are well suited for such requirements because they maintain strong consistency while supporting structured data relationships between patients, doctors, appointments, and treatments.
+
+However, the recommendation may change if the startup also needs to build a fraud detection module. Fraud detection systems often analyze large volumes of logs, behavioral data, and patterns that may not follow a fixed schema. In such cases, MongoDB could be useful as a secondary database because its flexible document model allows easier storage and processing of semi-structured data. Therefore, a hybrid architecture could be beneficial, using MySQL for core patient records and MongoDB for analytics or fraud detection modules.
